@@ -1,0 +1,5 @@
+{
+  "name": "Israeli Whist Pro",
+  "description": "A sophisticated single-player implementation of the classic Israeli Whist card game, featuring strategic AI opponents, trump bidding, and precise scoring mechanics.",
+  "requestFramePermissions": []
+}

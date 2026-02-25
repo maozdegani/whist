@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1a8b62">
+    <meta name="description" content="A premium Israeli Whist card game">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Whist Pro">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    
+    <title>Israeli Whist Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Lighter, more vibrant emerald felt */
+            --table-center: #1a8b62;
+            --table-edge: #0d5c41;
+            --gold-accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, var(--table-center) 0%, var(--table-edge) 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Luxury Felt Texture */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        /* Premium Card Back */
+        .card-back {
+            background: #0f172a;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.1) 0%, transparent 60%),
+                repeating-linear-gradient(45deg, rgba(251, 191, 36, 0.05) 0px, rgba(251, 191, 36, 0.05) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(251, 191, 36, 0.05) 0px, rgba(251, 191, 36, 0.05) 1px, transparent 1px, transparent 10px);
+            border: 2px solid #fef3c7 !important;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .card-back::after {
+            content: "♠";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(251, 191, 36, 0.2);
+            font-size: 1.5rem;
+        }
+
+        /* Active Player Breathing Glow */
+        @keyframes breathe {
+            0%, 100% { box-shadow: 0 0 0 0px rgba(251, 191, 36, 0); }
+            50% { box-shadow: 0 0 20px 2px rgba(251, 191, 36, 0.4); }
+        }
+        .active-glow {
+            animation: breathe 2s infinite ease-in-out;
+            border-color: var(--gold-accent) !important;
+            background: rgba(15, 23, 42, 0.95) !important;
+        }
+
+        /* Glassmorphism Player Tags */
+        .player-glass {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Animations */
+        @keyframes fly-south { to { transform: translate(0, 600px) rotate(15deg) scale(0.1); opacity: 0; } }
+        @keyframes fly-west { to { transform: translate(-600px, 0) rotate(-75deg) scale(0.1); opacity: 0; } }
+        @keyframes fly-north { to { transform: translate(0, -600px) rotate(-15deg) scale(0.1); opacity: 0; } }
+        @keyframes fly-east { to { transform: translate(600px, 0) rotate(75deg) scale(0.1); opacity: 0; } }
+
+        .fly-to-0 { animation: fly-south 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .fly-to-1 { animation: fly-west 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .fly-to-2 { animation: fly-north 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .fly-to-3 { animation: fly-east 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+        /* Card Pile Elevation */
+        .card-stack-item {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-stack-item:hover {
+            transform: translateY(-30px) scale(1.1) !important;
+            z-index: 100;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+
+<!-- Service Worker Registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => console.log('SW registered:', reg.scope))
+        .catch((err) => console.log('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
